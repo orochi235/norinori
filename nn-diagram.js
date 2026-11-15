@@ -1,3 +1,8 @@
+const escapeMarkup = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// A range past this many cells is a typo, and expanding it would hang the page.
+const MAX_RANGE_CELLS = 10000;
+
 class NNDiagram extends HTMLElement {
   static get observedAttributes() {
     return ['regions', 'shaded', 'excluded', 'unknown', 'ish', 'putative', 'labels', 'baseline', 'checkerboard', 'extents', 'viewport', 'continue', 'show-errors'];
@@ -21,7 +26,13 @@ class NNDiagram extends HTMLElement {
     if (token.includes(':')) {
       const [from, to] = token.split(':');
       const a = NNDiagram.parseCoord(from);
-      const b = NNDiagram.parseCoord(to);
+      const b = NNDiagram.parseCoord(to ?? '');
+      const bounds = [a.x, a.y, b.x, b.y];
+      const area = (Math.abs(a.x - b.x) + 1) * (Math.abs(a.y - b.y) + 1);
+      if (!bounds.every(Number.isSafeInteger) || area > MAX_RANGE_CELLS) {
+        console.warn(`nn-diagram: ignoring region range "${token}"`);
+        return [];
+      }
       const cells = [];
       const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x);
       const y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
@@ -482,7 +493,7 @@ class NNDiagram extends HTMLElement {
         let fontStyle = '';
 
         if (label) {
-          text = label;
+          text = escapeMarkup(label);
           fill = (state === 'shaded' || state === 'ish') ? COL.cell : COL.label;
           fontSize = Math.round(C * 0.36);
         } else if (state === 'excluded') {
@@ -823,7 +834,7 @@ class NNSequence extends HTMLElement {
       slotStyles += `slot[name="d${i}"] { grid-row: 1; grid-column: ${col}; display: flex; justify-content: center; }\n`;
 
       if (captions[i]) {
-        captionsHTML += `<div class="cap" style="grid-column: ${col};">${captions[i]}</div>`;
+        captionsHTML += `<div class="cap" style="grid-column: ${col};">${escapeMarkup(captions[i])}</div>`;
       }
 
       if (i < n - 1) {

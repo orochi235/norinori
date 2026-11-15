@@ -432,6 +432,22 @@
 &lt;/nn-sequence&gt;</pre></div>
 </div>
 
+<div class="test">
+  <h2>Markup characters and a bad range</h2>
+  <p>Labels and captions show <code>&lt;</code>, <code>&amp;</code>, and quotes as text; the <code>1,1:1e9,1e9</code> range is ignored with a console warning.</p>
+  <div class="demo">
+    <nn-sequence captions="a &lt; b &amp; &quot;c&quot; | &lt;b&gt;not bold&lt;/b&gt;">
+      <nn-diagram regions="1,1 2,1 | 1,2 2,2 1,1:1e9,1e9" labels="1,1:&lt; 2,1:&amp;"></nn-diagram>
+      <nn-diagram regions="1,1 2,1 | 1,2 2,2" labels="1,1:&quot; 2,1:&lt;b&gt;"></nn-diagram>
+    </nn-sequence>
+  </div>
+  <div class="source"><pre>&lt;nn-sequence captions="a &amp;lt; b &amp;amp; &amp;quot;c&amp;quot; | &amp;lt;b&amp;gt;not bold&amp;lt;/b&amp;gt;"&gt;
+  &lt;nn-diagram regions="1,1 2,1 | 1,2 2,2 1,1:1e9,1e9"
+    labels="1,1:&amp;lt; 2,1:&amp;amp;"&gt;&lt;/nn-diagram&gt;
+  ...
+&lt;/nn-sequence&gt;</pre></div>
+</div>
+
 <p style="text-align: center; margin-top: 32px;"><a href="index.html">← Back to Norinori Lemmas</a></p>
 
 <script src="nn-diagram.js?v=2"></script>
