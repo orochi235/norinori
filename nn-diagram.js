@@ -122,7 +122,14 @@ class NNDiagram extends HTMLElement {
 
     const regionOf = new Map();
     regions.forEach((cells, ri) => {
-      for (const c of cells) regionOf.set(NNDiagram.key(c.x, c.y), ri);
+      for (const c of cells) {
+        const k = NNDiagram.key(c.x, c.y);
+        const owner = regionOf.get(k);
+        if (owner !== undefined && owner !== ri) {
+          console.warn(`nn-diagram: cell ${k} is in regions ${owner + 1} and ${ri + 1}; drawing it in region ${ri + 1}`);
+        }
+        regionOf.set(k, ri);
+      }
     });
 
     const allCells = [

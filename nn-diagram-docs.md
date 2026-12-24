@@ -68,6 +68,8 @@ regions="1,1:2,3 3,1 | 4,1:5,2"
 
 Thick borders are computed automatically from group adjacency. An edge gets a thick border when the cell on one side belongs to a different group (or no group) than the cell on the other side.
 
+A cell belongs to one group. One listed in two draws in the later group, with a console warning naming the cell and both groups.
+
 ### `shaded`
 
 Space-separated coordinates of shaded cells.

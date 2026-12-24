@@ -15,9 +15,3 @@ script, so a second `<script src="nn-diagram.js">` on one page fails with a rede
 calling `customElements.define` again would fail even if it got that far. Fixing it means wrapping
 the file in a block (or shipping it as a module) and guarding each `define` with
 `customElements.get`, which reindents the whole file. (filed 2026-11-15 from automated review)
-
-## Regions can claim the same cell
-
-`nn-diagram.js:NNDiagram.parseRegion` accepts a cell listed in two regions without complaint, and
-the renderer then draws borders for whichever region it saw last. A warning naming the cell and both
-regions would catch authoring mistakes in `index.html`. (filed 2026-11-15 from automated review)
