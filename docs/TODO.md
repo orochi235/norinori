@@ -7,11 +7,3 @@ lays out diagrams, arrows, and captions with nothing tying them together. A scre
 name for a board and no reading of a deduction sequence. Needs a decision on what to announce: an
 authored `aria-label`-style attribute on each element, a summary generated from the regions and
 cell states, or both. (filed 2026-11-15 from automated review)
-
-## Including nn-diagram.js twice throws
-
-`nn-diagram.js` declares `class NNDiagram` and `class NNSequence` at the top level of a classic
-script, so a second `<script src="nn-diagram.js">` on one page fails with a redeclaration error, and
-calling `customElements.define` again would fail even if it got that far. Fixing it means wrapping
-the file in a block (or shipping it as a module) and guarding each `define` with
-`customElements.get`, which reindents the whole file. (filed 2026-11-15 from automated review)
