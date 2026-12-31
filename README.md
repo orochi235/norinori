@@ -62,6 +62,8 @@ All rendering is controlled through CSS custom properties, so you can theme or r
 </div>
 ```
 
+A diagram's caption is HTML, not an attribute, which is more flexible: put the diagram in a `<figure>` with a `<figcaption>`.
+
 ## `<nn-sequence>`
 
 Lays out multiple `<nn-diagram>` elements in a row with arrow separators and optional captions. Automatically syncs `extents` across all child diagrams so they share a consistent bounding box.
