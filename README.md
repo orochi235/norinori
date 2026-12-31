@@ -1,5 +1,7 @@
 # nn-diagram Web Components
 
+**This is now part of [lemmas](https://github.com/orochi235/lemmas), under `norinori/`.** Changes go there.
+
 [Norinori](https://www.nikoli.co.jp/en/puzzles/norinori/) is a binary-shading puzzle by Nikoli. The grid is divided into regions, and the goal is to shade exactly two cells in every region such that every shaded cell is part of a horizontal or vertical domino (a pair of adjacent shaded cells).
 
 These web components render Norinori diagrams as inline SVGs — no dependencies, just drop `nn-diagram.js` into your page.
